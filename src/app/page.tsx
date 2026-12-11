@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import HomeFeedClient from '@/components/HomeFeedClient';
 import {
   DEFAULT_OG_IMAGE,
@@ -58,21 +57,10 @@ export default function HomePage() {
   });
 
   return (
-    <Suspense
-      fallback={
-        <div
-          className="portal-container"
-          style={{ padding: '64px 20px', textAlign: 'center', color: 'var(--ink-muted)' }}
-        >
-          Carregando portal...
-        </div>
-      }
-    >
-      <HomeFeedClient
-        posts={posts}
-        featuredDecor={featuredDecor}
-        curatedAmbientes={curatedAmbientes}
-      />
-    </Suspense>
+    <HomeFeedClient
+      posts={posts}
+      featuredDecor={featuredDecor}
+      curatedAmbientes={curatedAmbientes}
+    />
   );
 }

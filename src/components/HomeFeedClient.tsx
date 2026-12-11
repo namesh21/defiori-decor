@@ -1,10 +1,21 @@
 'use client';
 
-import { useState, useMemo, type FormEvent } from 'react';
+import { Suspense, useEffect, useState, useMemo, type FormEvent } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { PostSummary } from '@/lib/content';
 import PostCard from './PostCard';
+
+function SearchParamReader({ onChange }: { onChange: (q: string) => void }) {
+  const searchParams = useSearchParams();
+  const q = (searchParams.get('s') || '').trim();
+
+  useEffect(() => {
+    onChange(q);
+  }, [q, onChange]);
+
+  return null;
+}
 
 interface CuratedAmbiente {
   slug: string;
@@ -45,13 +56,17 @@ export default function HomeFeedClient({
   featuredDecor,
   curatedAmbientes,
 }: HomeFeedClientProps) {
-  const searchParams = useSearchParams();
   const router = useRouter();
-  const query = (searchParams.get('s') || '').trim();
+  const [query, setQuery] = useState('');
 
   const [activeFilter, setActiveFilter] = useState('all');
   const [visibleCount, setVisibleCount] = useState(FEED_PAGE_SIZE);
-  const [searchDraft, setSearchDraft] = useState(query);
+  const [searchDraft, setSearchDraft] = useState('');
+
+  useEffect(() => {
+    setSearchDraft(query);
+    if (query) setVisibleCount(FEED_PAGE_SIZE);
+  }, [query]);
 
   const searchResults = useMemo(() => {
     if (!query) return [];
@@ -95,6 +110,9 @@ export default function HomeFeedClient({
 
     return (
       <div className="portal-container">
+        <Suspense fallback={null}>
+          <SearchParamReader onChange={setQuery} />
+        </Suspense>
         <header className="archive-header">
           <div>
             <span className="archive-header__eyebrow">Busca no Portal</span>
@@ -169,6 +187,9 @@ export default function HomeFeedClient({
 
   return (
     <>
+      <Suspense fallback={null}>
+        <SearchParamReader onChange={setQuery} />
+      </Suspense>
       {/* 1. Architectural Editorial Cover Hero */}
       <section className="cover-hero" aria-label="Destaque do portal">
         <div className="portal-container">
