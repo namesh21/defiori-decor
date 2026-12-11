@@ -1,0 +1,111 @@
+{
+  "name": "Defior Decor",
+  "tagline": "Seu blog de decoração!",
+  "logo": "/uploads/2024/07/cropped-Logo-Defior-Decor.jpg",
+  "icon150": "/uploads/2024/07/Icon-150x150.jpg",
+  "icon300": "/uploads/2024/07/Icon-300x300.jpg",
+  "navMenu": [
+    {
+      "label": "Artesanato",
+      "slug": "artesanato"
+    },
+    {
+      "label": "Apartamento",
+      "slug": "apartamento"
+    },
+    {
+      "label": "Banheiro",
+      "slug": "banheiro"
+    },
+    {
+      "label": "Bordado",
+      "slug": "bordado"
+    },
+    {
+      "label": "Cortinas",
+      "slug": "cortinas"
+    },
+    {
+      "label": "Cozinha",
+      "slug": "cozinha"
+    },
+    {
+      "label": "Crochê",
+      "slug": "croche"
+    },
+    {
+      "label": "Dicas",
+      "slug": "dicas"
+    },
+    {
+      "label": "Fachadas",
+      "slug": "fachadas"
+    },
+    {
+      "label": "Jardinagem",
+      "slug": "jardinagem"
+    },
+    {
+      "label": "Iluminação",
+      "slug": "iluminacao"
+    },
+    {
+      "label": "Lembrancinhas",
+      "slug": "lembrancinhas"
+    },
+    {
+      "label": "Pallet",
+      "slug": "pallet"
+    },
+    {
+      "label": "Papel de parede",
+      "slug": "papel-de-parede"
+    },
+    {
+      "label": "Portões",
+      "slug": "portoes"
+    },
+    {
+      "label": "Natal",
+      "slug": "natal"
+    },
+    {
+      "label": "Quartos",
+      "slug": "quartos"
+    },
+    {
+      "label": "Reformas",
+      "slug": "reformas"
+    },
+    {
+      "label": "Receitas",
+      "slug": "receitas"
+    },
+    {
+      "label": "Revestimentos",
+      "slug": "revestimentos"
+    },
+    {
+      "label": "Reviews",
+      "slug": "reviews"
+    },
+    {
+      "label": "Sala",
+      "slug": "sala"
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "Contato",
+      "href": "/contato/"
+    },
+    {
+      "label": "Política de privacidade",
+      "href": "/politica-de-privacidade/"
+    },
+    {
+      "label": "Sobre nós",
+      "href": "/sobre-nos/"
+    }
+  ]
+}

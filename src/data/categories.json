@@ -1,0 +1,198 @@
+[
+  {
+    "id": 24,
+    "name": "Apartamento",
+    "slug": "apartamento",
+    "description": "",
+    "count": 9
+  },
+  {
+    "id": 2,
+    "name": "Artesanato",
+    "slug": "artesanato",
+    "description": "",
+    "count": 1
+  },
+  {
+    "id": 3,
+    "name": "Banheiro",
+    "slug": "banheiro",
+    "description": "",
+    "count": 2
+  },
+  {
+    "id": 4,
+    "name": "Bordado",
+    "slug": "bordado",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 6,
+    "name": "Cortinas",
+    "slug": "cortinas",
+    "description": "",
+    "count": 2
+  },
+  {
+    "id": 7,
+    "name": "Cozinha",
+    "slug": "cozinha",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 5,
+    "name": "Crochê",
+    "slug": "croche",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 25,
+    "name": "Decoração",
+    "slug": "decoracao",
+    "description": "",
+    "count": 10
+  },
+  {
+    "id": 8,
+    "name": "Dicas",
+    "slug": "dicas",
+    "description": "",
+    "count": 134
+  },
+  {
+    "id": 9,
+    "name": "Fachadas",
+    "slug": "fachadas",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 29,
+    "name": "Gastronomia",
+    "slug": "gastronomia",
+    "description": "",
+    "count": 3
+  },
+  {
+    "id": 1,
+    "name": "Geral",
+    "slug": "geral",
+    "description": "",
+    "count": 11
+  },
+  {
+    "id": 10,
+    "name": "Iluminação",
+    "slug": "iluminacao",
+    "description": "",
+    "count": 4
+  },
+  {
+    "id": 11,
+    "name": "Jardinagem",
+    "slug": "jardinagem",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 12,
+    "name": "Lembrancinhas",
+    "slug": "lembrancinhas",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 30,
+    "name": "Mercado imobiliário",
+    "slug": "mercado-imobiliario",
+    "description": "",
+    "count": 1
+  },
+  {
+    "id": 26,
+    "name": "Móveis",
+    "slug": "moveis",
+    "description": "",
+    "count": 1
+  },
+  {
+    "id": 13,
+    "name": "Natal",
+    "slug": "natal",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 27,
+    "name": "Notícias",
+    "slug": "noticias",
+    "description": "",
+    "count": 26
+  },
+  {
+    "id": 14,
+    "name": "Pallet",
+    "slug": "pallet",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 15,
+    "name": "Papel de parede",
+    "slug": "papel-de-parede",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 16,
+    "name": "Portões",
+    "slug": "portoes",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 17,
+    "name": "Quartos",
+    "slug": "quartos",
+    "description": "",
+    "count": 5
+  },
+  {
+    "id": 19,
+    "name": "Receitas",
+    "slug": "receitas",
+    "description": "",
+    "count": 1
+  },
+  {
+    "id": 18,
+    "name": "Reformas",
+    "slug": "reformas",
+    "description": "",
+    "count": 6
+  },
+  {
+    "id": 20,
+    "name": "Revestimentos",
+    "slug": "revestimentos",
+    "description": "",
+    "count": 0
+  },
+  {
+    "id": 21,
+    "name": "Reviews",
+    "slug": "reviews",
+    "description": "",
+    "count": 4
+  },
+  {
+    "id": 22,
+    "name": "Sala",
+    "slug": "sala",
+    "description": "",
+    "count": 1
+  }
+]
