@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import type { SiteConfig } from '@/lib/content';
+import BrandLogo from './BrandLogo';
 
 interface HeaderProps {
   site: SiteConfig;
@@ -78,6 +79,17 @@ export default function Header({ site }: HeaderProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
 
+  useEffect(() => {
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setDirectoryOpen(false);
+        setSearchOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   function handleSearch(e: FormEvent) {
     e.preventDefault();
     const cleaned = query.trim();
@@ -125,13 +137,7 @@ export default function Header({ site }: HeaderProps) {
               setSearchOpen(false);
             }}
           >
-            <img
-              src={site.logo}
-              alt={site.name}
-              className="portal-brand__logo"
-              width={277}
-              height={168}
-            />
+            <BrandLogo />
           </Link>
 
           <div className="portal-header__right">

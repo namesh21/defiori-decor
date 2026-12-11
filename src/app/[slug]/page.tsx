@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import PostCard from '@/components/PostCard';
+import ReadingProgress from '@/components/ReadingProgress';
 import {
   estimateReadingTime,
   getAllPages,
@@ -94,6 +95,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
 
   return (
     <div className="portal-container">
+      <ReadingProgress />
       <article>
         <header className="article-header">
           <nav className="breadcrumb" aria-label="Navegação estrutural">

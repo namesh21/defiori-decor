@@ -6,15 +6,17 @@ import Link from 'next/link';
 import type { PostSummary } from '@/lib/content';
 import PostCard from './PostCard';
 
-interface CuratedTheme {
+interface CuratedAmbiente {
   slug: string;
   name: string;
   count: number;
+  image: string;
 }
 
 interface HomeFeedClientProps {
   posts: PostSummary[];
-  curatedThemes: CuratedTheme[];
+  featuredDecor: PostSummary[];
+  curatedAmbientes: CuratedAmbiente[];
 }
 
 const FEED_PAGE_SIZE = 9;
@@ -26,6 +28,7 @@ const QUICK_FILTERS = [
   { slug: 'apartamento', label: 'Apartamento' },
   { slug: 'reformas', label: 'Reformas' },
   { slug: 'iluminacao', label: 'Iluminação' },
+  { slug: 'banheiro', label: 'Banheiro' },
   { slug: 'dicas', label: 'Dicas' },
   { slug: 'noticias', label: 'Notícias' },
 ];
@@ -39,7 +42,8 @@ function normalizeText(str: string): string {
 
 export default function HomeFeedClient({
   posts,
-  curatedThemes,
+  featuredDecor,
+  curatedAmbientes,
 }: HomeFeedClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -49,7 +53,6 @@ export default function HomeFeedClient({
   const [visibleCount, setVisibleCount] = useState(FEED_PAGE_SIZE);
   const [searchDraft, setSearchDraft] = useState(query);
 
-  // Search results
   const searchResults = useMemo(() => {
     if (!query) return [];
     const norm = normalizeText(query);
@@ -61,18 +64,19 @@ export default function HomeFeedClient({
     });
   }, [posts, query]);
 
-  // Normal portal slices: Hero (0), Highlights (1..3), Feed (4..end or filtered)
-  const heroPost = posts[0];
-  const highlightPosts = posts.slice(1, 4);
+  const featuredIds = useMemo(
+    () => new Set(featuredDecor.map((p) => p.id)),
+    [featuredDecor]
+  );
 
   const feedPool = useMemo(() => {
     if (activeFilter === 'all') {
-      return posts.slice(4);
+      return posts.filter((p) => !featuredIds.has(p.id));
     }
     return posts.filter((p) =>
       p.categories.some((c) => c.slug === activeFilter)
     );
-  }, [posts, activeFilter]);
+  }, [posts, activeFilter, featuredIds]);
 
   function handleRefineSearch(e: FormEvent) {
     e.preventDefault();
@@ -158,118 +162,193 @@ export default function HomeFeedClient({
     );
   }
 
-  // Portal Homepage Mode
+  const leadDecor = featuredDecor[0];
+  const sideDecor = featuredDecor.slice(1, 3);
   const visibleFeed = feedPool.slice(0, visibleCount);
   const hasMoreFeed = visibleCount < feedPool.length;
-  const heroCat = heroPost?.categories[0];
 
   return (
     <>
-      {/* 1. Editorial Hero Showcase */}
-      {heroPost && (
-        <section className="hero-section">
-          <div className="portal-container">
-            <article className="hero-editorial">
-              {heroPost.featuredImage && (
-                <Link
-                  href={`/${heroPost.slug}/`}
-                  className="hero-editorial__media"
-                >
-                  <img
-                    src={heroPost.featuredImage.url}
-                    alt={heroPost.featuredImage.alt || heroPost.title}
-                    className="hero-editorial__img"
-                    loading="eager"
-                  />
-                </Link>
-              )}
-
-              <div className="hero-editorial__content">
-                {heroCat && (
-                  <Link
-                    href={`/category/${heroCat.slug}/`}
-                    className="eyebrow-tag"
-                  >
-                    {heroCat.name}
-                  </Link>
-                )}
-
-                <h1 className="hero-editorial__title">
-                  <Link href={`/${heroPost.slug}/`}>{heroPost.title}</Link>
+      {/* 1. Architectural Editorial Cover Hero */}
+      <section className="cover-hero" aria-label="Destaque do portal">
+        <div className="portal-container">
+          <div className="cover-frame">
+            <img
+              src="/editorial/hero-editorial.jpg"
+              alt="Sala minimalista banhada em luz natural com sofá bouclé, mesa de travertino e cortinas de linho"
+              className="cover-frame__img"
+              loading="eager"
+            />
+            <div className="cover-frame__scrim" aria-hidden="true" />
+            <div className="cover-frame__content">
+              <div className="cover-frame__copy">
+                <span className="cover-frame__eyebrow">
+                  Portal de Arquitetura &amp; Interiores
+                </span>
+                <h1 className="cover-frame__title">
+                  A Arte de Habitar com <em>Leveza</em> e Propósito
                 </h1>
-
-                {heroPost.excerpt && (
-                  <p className="hero-editorial__excerpt">{heroPost.excerpt}</p>
-                )}
-
-                <div className="hero-editorial__footer">
-                  <div className="meta-line">
-                    <Link href={`/author/${heroPost.author.slug}/`}>
-                      Por {heroPost.author.name}
-                    </Link>
-                    <span className="meta-dot" aria-hidden="true" />
-                    <span>{heroPost.readingTime} min de leitura</span>
-                  </div>
-
-                  <Link href={`/${heroPost.slug}/`} className="editorial-cta">
-                    Ler matéria <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
+                <p className="cover-frame__subtitle">
+                  Curadoria editorial de decoração minimalista, soluções de
+                  interiores e guias práticos para transformar cada ambiente da
+                  casa com atemporalidade.
+                </p>
               </div>
-            </article>
-          </div>
-        </section>
-      )}
 
-      {/* 2. Curated Highlights */}
-      {highlightPosts.length > 0 && (
-        <section className="portal-section">
+              <div className="cover-frame__actions">
+                <Link href="/category/decoracao/" className="cover-btn cover-btn--primary">
+                  Explorar Decoração <span aria-hidden="true">→</span>
+                </Link>
+                <a href="#editorial" className="cover-btn cover-btn--ghost">
+                  Últimas Matérias
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Curadoria de Interiores — Asymmetric Magazine Bento */}
+      {leadDecor && (
+        <section className="portal-section" aria-label="Curadoria de interiores">
           <div className="portal-container">
             <div className="section-header">
               <div>
-                <span className="section-header__eyebrow">01 — Seleção da Redação</span>
-                <h2 className="section-header__title">Em Destaque</h2>
+                <span className="section-header__eyebrow">
+                  01 — Seleção da Redação
+                </span>
+                <h2 className="section-header__title">Curadoria de Interiores</h2>
               </div>
-              <Link href="/category/decoracao/" className="editorial-cta">
-                Ver Decoração <span aria-hidden="true">→</span>
+              <Link href="/category/quartos/" className="editorial-cta">
+                Explorar Quartos <span aria-hidden="true">→</span>
               </Link>
             </div>
 
-            <div className="editorial-grid">
-              {highlightPosts.map((post) => (
-                <PostCard key={post.id} post={post} priority />
-              ))}
+            <div className="bento-curadoria">
+              <article className="bento-lead">
+                {leadDecor.featuredImage && (
+                  <Link
+                    href={`/${leadDecor.slug}/`}
+                    className="bento-lead__media"
+                  >
+                    <img
+                      src={leadDecor.featuredImage.url}
+                      alt={leadDecor.featuredImage.alt || leadDecor.title}
+                      className="bento-lead__img"
+                      loading="eager"
+                    />
+                  </Link>
+                )}
+                {leadDecor.categories[0] && (
+                  <Link
+                    href={`/category/${leadDecor.categories[0].slug}/`}
+                    className="editorial-card__cat"
+                  >
+                    {leadDecor.categories[0].name}
+                  </Link>
+                )}
+                <h3 className="bento-lead__title">
+                  <Link href={`/${leadDecor.slug}/`}>{leadDecor.title}</Link>
+                </h3>
+                {leadDecor.excerpt && (
+                  <p className="bento-lead__excerpt">{leadDecor.excerpt}</p>
+                )}
+                <div className="meta-line">
+                  <Link href={`/author/${leadDecor.author.slug}/`}>
+                    Por {leadDecor.author.name}
+                  </Link>
+                  <span className="meta-dot" aria-hidden="true" />
+                  <span>{leadDecor.readingTime} min de leitura</span>
+                </div>
+              </article>
+
+              <div className="bento-stack">
+                {sideDecor.map((post) => (
+                  <article key={post.id} className="bento-side-card">
+                    {post.featuredImage && (
+                      <Link
+                        href={`/${post.slug}/`}
+                        className="bento-side-card__media"
+                      >
+                        <img
+                          src={post.featuredImage.url}
+                          alt={post.featuredImage.alt || post.title}
+                          className="bento-side-card__img"
+                          loading="eager"
+                        />
+                      </Link>
+                    )}
+                    <div>
+                      {post.categories[0] && (
+                        <Link
+                          href={`/category/${post.categories[0].slug}/`}
+                          className="editorial-card__cat"
+                        >
+                          {post.categories[0].name}
+                        </Link>
+                      )}
+                      <h3 className="bento-side-card__title">
+                        <Link href={`/${post.slug}/`}>{post.title}</Link>
+                      </h3>
+                      <div className="meta-line">
+                        <Link href={`/author/${post.author.slug}/`}>
+                          {post.author.name}
+                        </Link>
+                        <span className="meta-dot" aria-hidden="true" />
+                        <span>{post.readingTime} min</span>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
       )}
 
-      {/* 3. Ambientes & Temas Band */}
-      {curatedThemes.length > 0 && (
-        <section className="ambientes-band" aria-label="Explorar por tema">
+      {/* 3. Photographic Ambientes Gallery Band */}
+      {curatedAmbientes.length > 0 && (
+        <section className="ambientes-band" aria-label="Ambientes e inspirações">
           <div className="portal-container">
-            <div className="section-header" style={{ borderBottomColor: 'var(--border-strong)' }}>
+            <div
+              className="section-header"
+              style={{ borderBottomColor: 'var(--border-strong)' }}
+            >
               <div>
-                <span className="section-header__eyebrow">02 — Curadoria por Ambiente</span>
-                <h2 className="section-header__title">Explore o Portal</h2>
+                <span className="section-header__eyebrow">
+                  02 — Navegue por Espaço
+                </span>
+                <h2 className="section-header__title">
+                  Ambientes &amp; Inspirações
+                </h2>
               </div>
+              <Link href="/category/apartamento/" className="editorial-cta">
+                Ver Apartamentos <span aria-hidden="true">→</span>
+              </Link>
             </div>
 
-            <div className="ambientes-grid">
-              {curatedThemes.map((theme, idx) => (
+            <div className="ambientes-photo-grid">
+              {curatedAmbientes.map((item, idx) => (
                 <Link
-                  key={theme.slug}
-                  href={`/category/${theme.slug}/`}
-                  className="ambiente-tile"
+                  key={item.slug}
+                  href={`/category/${item.slug}/`}
+                  className="ambiente-photo-card"
                 >
-                  <span className="ambiente-tile__num">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div>
-                    <div className="ambiente-tile__name">{theme.name}</div>
-                    <div className="ambiente-tile__count">
-                      {theme.count} {theme.count === 1 ? 'matéria' : 'matérias'}
-                    </div>
+                  <img
+                    src={item.image}
+                    alt={`Ambiente minimalista de ${item.name}`}
+                    className="ambiente-photo-card__img"
+                    loading="lazy"
+                  />
+                  <div className="ambiente-photo-card__scrim" aria-hidden="true" />
+                  <div className="ambiente-photo-card__content">
+                    <span className="ambiente-photo-card__num">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="ambiente-photo-card__name">{item.name}</h3>
+                    <span className="ambiente-photo-card__count">
+                      {item.count} {item.count === 1 ? 'matéria' : 'matérias'} →
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -278,12 +357,29 @@ export default function HomeFeedClient({
         </section>
       )}
 
-      {/* 4. Complete Editorial Archive with Live Filter Pills */}
-      <section className="portal-section">
+      {/* 4. Editorial Manifesto */}
+      <section className="manifesto-band" aria-label="Manifesto editorial">
+        <div className="portal-container">
+          <div className="manifesto-inner">
+            <p className="manifesto-quote">
+              &ldquo;Um bom espaço não se mede pelo excesso de objetos, mas pela
+              qualidade da luz, da textura e do silêncio que ele oferece.&rdquo;
+            </p>
+            <span className="manifesto-label">
+              Manifesto Editorial — Defior Decor
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Complete Editorial Archive with Live Filter Pills */}
+      <section id="editorial" className="portal-section">
         <div className="portal-container">
           <div className="section-header">
             <div>
-              <span className="section-header__eyebrow">03 — Arquivo Editorial</span>
+              <span className="section-header__eyebrow">
+                03 — Arquivo Completo
+              </span>
               <h2 className="section-header__title">Últimas Matérias</h2>
             </div>
 

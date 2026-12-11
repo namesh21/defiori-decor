@@ -115,6 +115,34 @@ export function getRecentPosts(limit = 5): PostSummary[] {
   return posts.slice(0, limit).map(toPostSummary);
 }
 
+const DECOR_FEATURE_SLUGS = new Set([
+  'decoracao',
+  'quartos',
+  'apartamento',
+  'reformas',
+  'iluminacao',
+  'banheiro',
+  'cortinas',
+  'sala',
+  'moveis',
+]);
+
+export function getFeaturedDecorPosts(limit = 3): PostSummary[] {
+  const curated = posts.filter(
+    (p) =>
+      Boolean(p.featuredImage?.url) &&
+      p.categories.some((c) => DECOR_FEATURE_SLUGS.has(c.slug))
+  );
+  if (curated.length >= limit) {
+    return curated.slice(0, limit).map(toPostSummary);
+  }
+  const ids = new Set(curated.map((p) => p.id));
+  const fallback = posts.filter(
+    (p) => !ids.has(p.id) && Boolean(p.featuredImage?.url)
+  );
+  return [...curated, ...fallback].slice(0, limit).map(toPostSummary);
+}
+
 export function getRelatedPosts(post: Post, limit = 3): PostSummary[] {
   const catSlugs = new Set(post.categories.map((c) => c.slug));
   const sameCat = posts.filter(
