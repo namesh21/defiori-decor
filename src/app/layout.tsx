@@ -37,6 +37,16 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: site.name,
   },
+  verification: {
+    google: [
+      'Bo22v0mKV2UQ4xPsq-FfryKO5ko2ntI2PhQVHIG7FYQ',
+      'q48ie9onmk7p8b-4mYOK7O2HuvPHB2QOv4L_Jt1hNfA',
+    ],
+    yandex: 'e42e49f806b19dec',
+    other: {
+      verification: '6fd01052f503431ee42ee67c89084801',
+    },
+  },
 };
 
 export default function RootLayout({
@@ -46,6 +56,27 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={roboto.variable}>
+      <head>
+        <script
+          data-ad-client="ca-pub-6719823110374690"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+        />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=UA-147506615-1"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'UA-147506615-2');
+            `,
+          }}
+        />
+      </head>
       <body>
         <Header site={site} />
         <main id="content" className="o-wrapper">
