@@ -1,10 +1,37 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import HomeFeedClient from '@/components/HomeFeedClient';
 import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
   getAllCategories,
   getAllPostSummaries,
   getFeaturedDecorPosts,
 } from '@/lib/content';
+
+export const metadata: Metadata = {
+  title: 'Defior Decor — Portal de Decoração & Interiores',
+  description:
+    'Curadoria editorial de decoração minimalista, ideias para quartos, apartamentos, iluminação e reformas práticas para transformar cada ambiente da casa.',
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    title: 'Defior Decor — Portal de Decoração & Interiores',
+    description:
+      'Curadoria editorial de decoração minimalista, ideias para quartos, apartamentos, iluminação e reformas práticas para transformar cada ambiente da casa.',
+    url: `${SITE_URL}/`,
+    type: 'website',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1376,
+        height: 768,
+        alt: 'Defior Decor — Portal de Decoração & Interiores',
+      },
+    ],
+  },
+};
 
 const CURATED_AMBIENTES = [
   { slug: 'decoracao', fallbackName: 'Decoração', image: '/editorial/ambiente-decoracao.jpg' },

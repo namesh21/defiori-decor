@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArchiveGridClient from '@/components/ArchiveGridClient';
 import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
   getAllAuthors,
   getAuthorBySlug,
   getPostsByAuthor,
@@ -21,11 +23,22 @@ export async function generateMetadata({
 }: AuthorPageProps): Promise<Metadata> {
   const { slug } = await params;
   const author = getAuthorBySlug(slug);
-  if (!author) return { title: 'Autor não encontrado' };
+  if (!author) return { title: 'Autor não encontrado', robots: { index: false, follow: false } };
+
+  const canonical = `${SITE_URL}/author/${slug}/`;
+  const description = `Matérias e guias de decoração publicados por ${author.name} no portal Defior Decor.`;
 
   return {
     title: author.name,
-    description: `Matérias publicadas por ${author.name} no portal Defior Decor.`,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${author.name} — Defior Decor`,
+      description,
+      url: canonical,
+      type: 'profile',
+      images: [{ url: DEFAULT_OG_IMAGE }],
+    },
   };
 }
 
@@ -38,9 +51,39 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   }
 
   const posts = getPostsByAuthor(slug);
+  const authorUrl = `${SITE_URL}/author/${slug}/`;
+
+  const authorJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${authorUrl}#profile`,
+        url: authorUrl,
+        name: `${author.name} — Defior Decor`,
+        inLanguage: 'pt-BR',
+        mainEntity: {
+          '@type': 'Person',
+          name: author.name,
+          url: authorUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: author.name, item: authorUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="portal-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(authorJsonLd) }}
+      />
       <header className="archive-header">
         <div>
           <span className="archive-header__eyebrow">Redação</span>

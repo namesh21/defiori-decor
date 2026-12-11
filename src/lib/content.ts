@@ -74,16 +74,67 @@ export interface SiteConfig {
   footerLinks: { label: string; href: string }[];
 }
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://defioridecor.com.br'
+).replace(/\/$/, '');
+
+export const DEFAULT_OG_IMAGE = '/editorial/hero-editorial.jpg';
+
 const posts = postsData as Post[];
 const pages = pagesData as PageData[];
 const categories = categoriesData as Category[];
 const authors = authorsData as Author[];
 const siteConfig = siteData as SiteConfig;
 
-export function estimateReadingTime(html = ''): number {
+export function getWordCount(html = ''): number {
   const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  const words = plain ? plain.split(' ').length : 0;
+  return plain ? plain.split(' ').length : 0;
+}
+
+export function estimateReadingTime(html = ''): number {
+  const words = getWordCount(html);
   return Math.max(2, Math.round(words / 210));
+}
+
+export function buildMetaDescription(
+  raw = '',
+  fallback = 'Portal editorial de decoração minimalista, arquitetura de interiores e dicas para transformar sua casa.',
+  maxLen = 155
+): string {
+  const cleaned = (raw || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[(?:\u2026|\.{3})\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const source = cleaned.length >= 20 ? cleaned : fallback;
+  if (source.length <= maxLen) return source;
+
+  const sliced = source.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = (lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(
+    /[,;:\-–—]+$/,
+    ''
+  );
+  return `${trimmed}…`;
+}
+
+export function getLatestPostDate(): Date {
+  const latest = posts[0];
+  return latest?.modified
+    ? new Date(latest.modified)
+    : latest?.date
+      ? new Date(latest.date)
+      : new Date();
+}
+
+export function getCategoryLastModified(slug: string): Date {
+  const match = posts.find((p) => p.categories.some((c) => c.slug === slug));
+  return match?.modified
+    ? new Date(match.modified)
+    : match?.date
+      ? new Date(match.date)
+      : getLatestPostDate();
 }
 
 export function getSiteConfig(): SiteConfig {

@@ -5,6 +5,9 @@ import Sidebar from '@/components/Sidebar';
 import PostCard from '@/components/PostCard';
 import ReadingProgress from '@/components/ReadingProgress';
 import {
+  DEFAULT_OG_IMAGE,
+  SITE_URL,
+  buildMetaDescription,
   estimateReadingTime,
   getAllPages,
   getAllPosts,
@@ -13,6 +16,7 @@ import {
   getPostBySlug,
   getRecentPosts,
   getRelatedPosts,
+  getWordCount,
 } from '@/lib/content';
 
 interface SlugPageProps {
@@ -32,27 +36,68 @@ export async function generateMetadata({
 
   const page = getPageBySlug(slug);
   if (page) {
+    const description = buildMetaDescription(
+      page.excerpt,
+      `${page.title} — Defior Decor, portal de decoração e interiores.`
+    );
+    const canonical = `${SITE_URL}/${page.slug}/`;
     return {
       title: page.title,
-      description: page.excerpt || `${page.title} — Defior Decor`,
+      description,
+      alternates: { canonical },
+      openGraph: {
+        title: page.title,
+        description,
+        url: canonical,
+        type: 'website',
+        images: [{ url: DEFAULT_OG_IMAGE }],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: page.title,
+        description,
+        images: [DEFAULT_OG_IMAGE],
+      },
     };
   }
 
   const post = getPostBySlug(slug);
   if (post) {
+    const description = buildMetaDescription(post.excerpt, post.title);
+    const canonical = `${SITE_URL}/${post.slug}/`;
+    const ogImage = post.featuredImage?.url || DEFAULT_OG_IMAGE;
+
     return {
       title: post.title,
-      description: post.excerpt || post.title,
+      description,
+      alternates: { canonical },
+      authors: [{ name: post.author.name, url: `${SITE_URL}/author/${post.author.slug}/` }],
       openGraph: {
         title: post.title,
-        description: post.excerpt || post.title,
+        description,
+        url: canonical,
         type: 'article',
-        images: post.featuredImage ? [{ url: post.featuredImage.url }] : undefined,
+        publishedTime: post.date,
+        modifiedTime: post.modified || post.date,
+        authors: [post.author.name],
+        section: post.categories[0]?.name,
+        images: [
+          {
+            url: ogImage,
+            alt: post.featuredImage?.alt || post.title,
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: post.title,
+        description,
+        images: [ogImage],
       },
     };
   }
 
-  return { title: 'Página não encontrada' };
+  return { title: 'Página não encontrada', robots: { index: false, follow: false } };
 }
 
 export default async function SlugPage({ params }: SlugPageProps) {
@@ -61,8 +106,35 @@ export default async function SlugPage({ params }: SlugPageProps) {
   // Static pages (sobre-nos, contato, politica-de-privacidade)
   const page = getPageBySlug(slug);
   if (page) {
+    const pageUrl = `${SITE_URL}/${page.slug}/`;
+    const pageJsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: page.title,
+          description: buildMetaDescription(page.excerpt, page.title),
+          inLanguage: 'pt-BR',
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: page.title, item: pageUrl },
+          ],
+        },
+      ],
+    };
+
     return (
       <div className="portal-container">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+        />
         <article className="static-page">
           <header className="static-page__header">
             <nav className="breadcrumb" aria-label="Navegação estrutural">
@@ -91,10 +163,64 @@ export default async function SlugPage({ params }: SlugPageProps) {
   const popularCategories = getPopularCategories(8);
   const relatedPosts = getRelatedPosts(post, 3);
   const readingTime = estimateReadingTime(post.content);
+  const wordCount = getWordCount(post.content);
   const primaryCategory = post.categories[0];
+
+  const postUrl = `${SITE_URL}/${post.slug}/`;
+  const postImage = `${SITE_URL}${post.featuredImage?.url || DEFAULT_OG_IMAGE}`;
+  const breadcrumbItems: Array<{ '@type': string; position: number; name: string; item: string }> = [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE_URL}/` },
+  ];
+  if (primaryCategory) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: primaryCategory.name,
+      item: `${SITE_URL}/category/${primaryCategory.slug}/`,
+    });
+  }
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: breadcrumbItems.length + 1,
+    name: post.title,
+    item: postUrl,
+  });
+
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${postUrl}#article`,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+        headline: post.title,
+        description: buildMetaDescription(post.excerpt, post.title),
+        image: [postImage],
+        datePublished: post.date,
+        dateModified: post.modified || post.date,
+        wordCount,
+        inLanguage: 'pt-BR',
+        articleSection: primaryCategory?.name || 'Decoração',
+        author: {
+          '@type': 'Person',
+          name: post.author.name,
+          url: `${SITE_URL}/author/${post.author.slug}/`,
+        },
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      },
+    ],
+  };
 
   return (
     <div className="portal-container">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <ReadingProgress />
       <article>
         <header className="article-header">

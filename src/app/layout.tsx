@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { getSiteConfig } from '@/lib/content';
+import { DEFAULT_OG_IMAGE, SITE_URL, getSiteConfig } from '@/lib/content';
 import './globals.css';
 
 const playfair = Playfair_Display({
@@ -22,15 +22,30 @@ const jakarta = Plus_Jakarta_Sans({
 
 const site = getSiteConfig();
 
+const DEFAULT_DESCRIPTION =
+  'Portal editorial de decoração minimalista, arquitetura de interiores, reformas e inspirações práticas para transformar os ambientes da sua casa.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://defioridecor.com.br'
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${site.name} — Portal de Decoração & Interiores`,
     template: `%s — ${site.name}`,
   },
-  description: site.tagline,
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   icons: {
     icon: [
       { url: site.icon150, sizes: '32x32', type: 'image/jpeg' },
@@ -39,11 +54,26 @@ export const metadata: Metadata = {
     apple: [{ url: site.icon300, sizes: '180x180', type: 'image/jpeg' }],
   },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
-    description: site.tagline,
+    title: `${site.name} — Portal de Decoração & Interiores`,
+    description: DEFAULT_DESCRIPTION,
+    url: `${SITE_URL}/`,
     locale: 'pt_BR',
     type: 'website',
     siteName: site.name,
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1376,
+        height: 768,
+        alt: `${site.name} — Portal de Arquitetura e Interiores`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${site.name} — Portal de Decoração & Interiores`,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   verification: {
     google: [
@@ -55,6 +85,40 @@ export const metadata: Metadata = {
       verification: '6fd01052f503431ee42ee67c89084801',
     },
   },
+};
+
+const globalJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: site.name,
+      url: `${SITE_URL}/`,
+      email: 'contato@defioridecor.com.br',
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}${site.icon300}`,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: site.name,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${SITE_URL}/?s={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -83,6 +147,10 @@ export default function RootLayout({
               gtag('config', 'UA-147506615-2');
             `,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalJsonLd) }}
         />
       </head>
       <body>
