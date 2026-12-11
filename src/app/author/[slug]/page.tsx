@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   return {
     title: author.name,
-    description: `Artigos publicados por ${author.name} no blog Defior Decor.`,
+    description: `Matérias publicadas por ${author.name} no portal Defior Decor.`,
   };
 }
 
@@ -40,19 +40,23 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   const posts = getPostsByAuthor(slug);
 
   return (
-    <div className="o-grid">
-      <header className="c-archive">
-        <h1 className="c-archive__title">Autor: {author.name}</h1>
-        <span className="c-archive__count">
-          {posts.length} {posts.length === 1 ? 'artigo' : 'artigos'}
+    <div className="portal-container">
+      <header className="archive-header">
+        <div>
+          <span className="archive-header__eyebrow">Redação</span>
+          <h1 className="archive-header__title">{author.name}</h1>
+        </div>
+        <span className="archive-header__count">
+          {posts.length} {posts.length === 1 ? 'matéria' : 'matérias'}
         </span>
       </header>
 
       {posts.length === 0 ? (
-        <div className="c-empty-state">
-          <p>Nenhum artigo publicado por este autor ainda.</p>
-          <Link href="/" className="c-btn">
-            Voltar para a página inicial
+        <div className="empty-state">
+          <h2>Nenhuma matéria publicada</h2>
+          <p>Este autor ainda não possui artigos publicados no portal.</p>
+          <Link href="/" className="portal-btn">
+            Voltar para a capa
           </Link>
         </div>
       ) : (

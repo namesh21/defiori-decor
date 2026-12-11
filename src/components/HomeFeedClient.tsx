@@ -1,16 +1,34 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState, useMemo, type FormEvent } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import type { PostSummary } from '@/lib/content';
 import PostCard from './PostCard';
 
-interface HomeFeedClientProps {
-  posts: PostSummary[];
+interface CuratedTheme {
+  slug: string;
+  name: string;
+  count: number;
 }
 
-const PAGE_SIZE = 10;
+interface HomeFeedClientProps {
+  posts: PostSummary[];
+  curatedThemes: CuratedTheme[];
+}
+
+const FEED_PAGE_SIZE = 9;
+
+const QUICK_FILTERS = [
+  { slug: 'all', label: 'Todas' },
+  { slug: 'decoracao', label: 'Decoração' },
+  { slug: 'quartos', label: 'Quartos' },
+  { slug: 'apartamento', label: 'Apartamento' },
+  { slug: 'reformas', label: 'Reformas' },
+  { slug: 'iluminacao', label: 'Iluminação' },
+  { slug: 'dicas', label: 'Dicas' },
+  { slug: 'noticias', label: 'Notícias' },
+];
 
 function normalizeText(str: string): string {
   return str
@@ -19,13 +37,21 @@ function normalizeText(str: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-export default function HomeFeedClient({ posts }: HomeFeedClientProps) {
+export default function HomeFeedClient({
+  posts,
+  curatedThemes,
+}: HomeFeedClientProps) {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const query = (searchParams.get('s') || '').trim();
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const filteredPosts = useMemo(() => {
-    if (!query) return posts;
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [visibleCount, setVisibleCount] = useState(FEED_PAGE_SIZE);
+  const [searchDraft, setSearchDraft] = useState(query);
+
+  // Search results
+  const searchResults = useMemo(() => {
+    if (!query) return [];
     const norm = normalizeText(query);
     return posts.filter((post) => {
       const haystack = normalizeText(
@@ -35,50 +61,94 @@ export default function HomeFeedClient({ posts }: HomeFeedClientProps) {
     });
   }, [posts, query]);
 
-  const visiblePosts = filteredPosts.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredPosts.length;
+  // Normal portal slices: Hero (0), Highlights (1..3), Feed (4..end or filtered)
+  const heroPost = posts[0];
+  const highlightPosts = posts.slice(1, 4);
 
-  // Search results mode (`/?s=...`)
+  const feedPool = useMemo(() => {
+    if (activeFilter === 'all') {
+      return posts.slice(4);
+    }
+    return posts.filter((p) =>
+      p.categories.some((c) => c.slug === activeFilter)
+    );
+  }, [posts, activeFilter]);
+
+  function handleRefineSearch(e: FormEvent) {
+    e.preventDefault();
+    const cleaned = searchDraft.trim();
+    if (cleaned) {
+      router.push(`/?s=${encodeURIComponent(cleaned)}`);
+    } else {
+      router.push('/');
+    }
+  }
+
+  // Search Mode (`/?s=...`)
   if (query) {
+    const visibleResults = searchResults.slice(0, visibleCount);
+    const hasMoreSearch = visibleCount < searchResults.length;
+
     return (
-      <div className="o-grid">
-        <div className="c-archive">
-          <h1 className="c-archive__title">
-            Resultados da busca por: <strong>{query}</strong>
-          </h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <span className="c-archive__count">
-              {filteredPosts.length}{' '}
-              {filteredPosts.length === 1 ? 'post encontrado' : 'posts encontrados'}
+      <div className="portal-container">
+        <header className="archive-header">
+          <div>
+            <span className="archive-header__eyebrow">Busca no Portal</span>
+            <h1 className="archive-header__title">&ldquo;{query}&rdquo;</h1>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <span className="archive-header__count">
+              {searchResults.length}{' '}
+              {searchResults.length === 1 ? 'matéria encontrada' : 'matérias encontradas'}
             </span>
-            <Link href="/" className="c-post-hero__tag">
+            <Link href="/" className="filter-pill">
               Limpar busca
             </Link>
           </div>
-        </div>
+        </header>
 
-        {visiblePosts.length === 0 ? (
-          <div className="c-empty-state">
-            <p>Nenhum artigo encontrado para &ldquo;{query}&rdquo;.</p>
-            <Link href="/" className="c-btn">
-              Voltar para a página inicial
+        <form
+          onSubmit={handleRefineSearch}
+          role="search"
+          className="portal-search-bar__form"
+          style={{ marginBottom: '48px', marginLeft: 0 }}
+        >
+          <input
+            type="search"
+            value={searchDraft}
+            onChange={(e) => setSearchDraft(e.target.value)}
+            placeholder="Refinar busca..."
+            className="portal-search-bar__input"
+            aria-label="Refinar busca"
+          />
+          <button type="submit" className="portal-search-bar__submit">
+            Buscar
+          </button>
+        </form>
+
+        {visibleResults.length === 0 ? (
+          <div className="empty-state">
+            <h2>Nenhuma matéria encontrada</h2>
+            <p>Não encontramos resultados para &ldquo;{query}&rdquo;. Tente outro termo ou explore nossos ambientes.</p>
+            <Link href="/" className="portal-btn">
+              Voltar para a capa
             </Link>
           </div>
         ) : (
           <>
-            <div className="c-post-grid">
-              {visiblePosts.map((post, idx) => (
+            <div className="editorial-grid">
+              {visibleResults.map((post, idx) => (
                 <PostCard key={post.id} post={post} priority={idx < 3} />
               ))}
             </div>
-            {hasMore && (
-              <div className="c-pagination-wrap">
+            {hasMoreSearch && (
+              <div className="load-more-wrap">
                 <button
                   type="button"
-                  className="c-btn c-btn--full"
-                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  className="portal-btn"
+                  onClick={() => setVisibleCount((c) => c + FEED_PAGE_SIZE)}
                 >
-                  More Posts
+                  Carregar mais resultados
                 </button>
               </div>
             )}
@@ -88,48 +158,176 @@ export default function HomeFeedClient({ posts }: HomeFeedClientProps) {
     );
   }
 
-  // Homepage asymmetric layout matching Nubia theme:
-  // Row 1: Card 0 (2/3 width) + Card 1 (1/3 width)
-  // Remaining rows: 3-column grid; if the trailing row has 2 cards, stretch them 50%/50%
-  const afterHeroCount = Math.max(0, visiblePosts.length - 2);
-  const trailingTwoStart =
-    afterHeroCount > 0 && afterHeroCount % 3 === 2
-      ? visiblePosts.length - 2
-      : -1;
+  // Portal Homepage Mode
+  const visibleFeed = feedPool.slice(0, visibleCount);
+  const hasMoreFeed = visibleCount < feedPool.length;
+  const heroCat = heroPost?.categories[0];
 
   return (
-    <div className="o-grid">
-      <div className="c-post-grid">
-        {visiblePosts.map((post, index) => {
-          let variant: 'first' | 'half' | 'stretch' | 'standard' = 'standard';
-          if (index === 0) variant = 'first';
-          else if (index === 1) variant = 'half';
-          else if (trailingTwoStart !== -1 && index >= trailingTwoStart) {
-            variant = 'stretch';
-          }
+    <>
+      {/* 1. Editorial Hero Showcase */}
+      {heroPost && (
+        <section className="hero-section">
+          <div className="portal-container">
+            <article className="hero-editorial">
+              {heroPost.featuredImage && (
+                <Link
+                  href={`/${heroPost.slug}/`}
+                  className="hero-editorial__media"
+                >
+                  <img
+                    src={heroPost.featuredImage.url}
+                    alt={heroPost.featuredImage.alt || heroPost.title}
+                    className="hero-editorial__img"
+                    loading="eager"
+                  />
+                </Link>
+              )}
 
-          return (
-            <PostCard
-              key={post.id}
-              post={post}
-              variant={variant}
-              priority={index < 2}
-            />
-          );
-        })}
-      </div>
+              <div className="hero-editorial__content">
+                {heroCat && (
+                  <Link
+                    href={`/category/${heroCat.slug}/`}
+                    className="eyebrow-tag"
+                  >
+                    {heroCat.name}
+                  </Link>
+                )}
 
-      {hasMore && (
-        <div className="c-pagination-wrap">
-          <button
-            type="button"
-            className="c-btn c-btn--full"
-            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-          >
-            More Posts
-          </button>
-        </div>
+                <h1 className="hero-editorial__title">
+                  <Link href={`/${heroPost.slug}/`}>{heroPost.title}</Link>
+                </h1>
+
+                {heroPost.excerpt && (
+                  <p className="hero-editorial__excerpt">{heroPost.excerpt}</p>
+                )}
+
+                <div className="hero-editorial__footer">
+                  <div className="meta-line">
+                    <Link href={`/author/${heroPost.author.slug}/`}>
+                      Por {heroPost.author.name}
+                    </Link>
+                    <span className="meta-dot" aria-hidden="true" />
+                    <span>{heroPost.readingTime} min de leitura</span>
+                  </div>
+
+                  <Link href={`/${heroPost.slug}/`} className="editorial-cta">
+                    Ler matéria <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
       )}
-    </div>
+
+      {/* 2. Curated Highlights */}
+      {highlightPosts.length > 0 && (
+        <section className="portal-section">
+          <div className="portal-container">
+            <div className="section-header">
+              <div>
+                <span className="section-header__eyebrow">01 — Seleção da Redação</span>
+                <h2 className="section-header__title">Em Destaque</h2>
+              </div>
+              <Link href="/category/decoracao/" className="editorial-cta">
+                Ver Decoração <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+
+            <div className="editorial-grid">
+              {highlightPosts.map((post) => (
+                <PostCard key={post.id} post={post} priority />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3. Ambientes & Temas Band */}
+      {curatedThemes.length > 0 && (
+        <section className="ambientes-band" aria-label="Explorar por tema">
+          <div className="portal-container">
+            <div className="section-header" style={{ borderBottomColor: 'var(--border-strong)' }}>
+              <div>
+                <span className="section-header__eyebrow">02 — Curadoria por Ambiente</span>
+                <h2 className="section-header__title">Explore o Portal</h2>
+              </div>
+            </div>
+
+            <div className="ambientes-grid">
+              {curatedThemes.map((theme, idx) => (
+                <Link
+                  key={theme.slug}
+                  href={`/category/${theme.slug}/`}
+                  className="ambiente-tile"
+                >
+                  <span className="ambiente-tile__num">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <div className="ambiente-tile__name">{theme.name}</div>
+                    <div className="ambiente-tile__count">
+                      {theme.count} {theme.count === 1 ? 'matéria' : 'matérias'}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 4. Complete Editorial Archive with Live Filter Pills */}
+      <section className="portal-section">
+        <div className="portal-container">
+          <div className="section-header">
+            <div>
+              <span className="section-header__eyebrow">03 — Arquivo Editorial</span>
+              <h2 className="section-header__title">Últimas Matérias</h2>
+            </div>
+
+            <div className="filter-pills" role="tablist" aria-label="Filtrar por categoria">
+              {QUICK_FILTERS.map((f) => (
+                <button
+                  key={f.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === f.slug}
+                  className={`filter-pill${activeFilter === f.slug ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setActiveFilter(f.slug);
+                    setVisibleCount(FEED_PAGE_SIZE);
+                  }}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="editorial-grid">
+            {visibleFeed.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
+          </div>
+
+          {hasMoreFeed && (
+            <div className="load-more-wrap">
+              <button
+                type="button"
+                className="portal-btn"
+                onClick={() => setVisibleCount((c) => c + FEED_PAGE_SIZE)}
+              >
+                Carregar mais matérias
+              </button>
+              <span className="load-more-meta">
+                Exibindo {visibleFeed.length} de {feedPool.length} matérias
+              </span>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

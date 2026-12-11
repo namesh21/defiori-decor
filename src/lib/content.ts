@@ -44,6 +44,7 @@ export interface PostSummary {
   categories: PostCategoryRef[];
   author: Author;
   featuredImage: FeaturedImage | null;
+  readingTime: number;
 }
 
 export interface PageData {
@@ -79,6 +80,12 @@ const categories = categoriesData as Category[];
 const authors = authorsData as Author[];
 const siteConfig = siteData as SiteConfig;
 
+export function estimateReadingTime(html = ''): number {
+  const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const words = plain ? plain.split(' ').length : 0;
+  return Math.max(2, Math.round(words / 210));
+}
+
 export function getSiteConfig(): SiteConfig {
   return siteConfig;
 }
@@ -96,6 +103,7 @@ export function toPostSummary(post: Post): PostSummary {
     categories: post.categories,
     author: post.author,
     featuredImage: post.featuredImage,
+    readingTime: estimateReadingTime(post.content),
   };
 }
 
@@ -105,6 +113,25 @@ export function getAllPostSummaries(): PostSummary[] {
 
 export function getRecentPosts(limit = 5): PostSummary[] {
   return posts.slice(0, limit).map(toPostSummary);
+}
+
+export function getRelatedPosts(post: Post, limit = 3): PostSummary[] {
+  const catSlugs = new Set(post.categories.map((c) => c.slug));
+  const sameCat = posts.filter(
+    (p) => p.id !== post.id && p.categories.some((c) => catSlugs.has(c.slug))
+  );
+  const picked: Post[] = [...sameCat.slice(0, limit)];
+  if (picked.length < limit) {
+    const pickedIds = new Set([post.id, ...picked.map((p) => p.id)]);
+    for (const candidate of posts) {
+      if (!pickedIds.has(candidate.id)) {
+        picked.push(candidate);
+        pickedIds.add(candidate.id);
+        if (picked.length >= limit) break;
+      }
+    }
+  }
+  return picked.map(toPostSummary);
 }
 
 export function getPostBySlug(slug: string): Post | undefined {
@@ -131,6 +158,13 @@ export function getPostsByCategory(slug: string): PostSummary[] {
   return posts
     .filter((p) => p.categories.some((c) => c.slug === slug))
     .map(toPostSummary);
+}
+
+export function getPopularCategories(limit = 8): Category[] {
+  return [...categories]
+    .filter((c) => c.count > 0)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
 }
 
 export function getAllAuthors(): Author[] {

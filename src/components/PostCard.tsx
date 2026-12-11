@@ -3,70 +3,77 @@ import type { PostSummary } from '@/lib/content';
 
 interface PostCardProps {
   post: PostSummary;
-  variant?: 'first' | 'half' | 'stretch' | 'standard';
   priority?: boolean;
 }
 
-export default function PostCard({
-  post,
-  variant = 'standard',
-  priority = false,
-}: PostCardProps) {
-  const colClass =
-    variant === 'first'
-      ? 'c-post-col c-post-col--first'
-      : variant === 'half'
-        ? 'c-post-col c-post-col--half'
-        : variant === 'stretch'
-          ? 'c-post-col c-post-col--stretch'
-          : 'c-post-col';
-
+export default function PostCard({ post, priority = false }: PostCardProps) {
   const primaryCategory = post.categories[0];
   const hasImage = Boolean(post.featuredImage?.url);
 
+  if (!hasImage) {
+    return (
+      <article className="editorial-card editorial-card--typographic">
+        <span className="editorial-card__ornament" aria-hidden="true">
+          &ldquo;
+        </span>
+        <div className="editorial-card__body">
+          {primaryCategory && (
+            <Link
+              href={`/category/${primaryCategory.slug}/`}
+              className="editorial-card__cat"
+            >
+              {primaryCategory.name}
+            </Link>
+          )}
+          <h3 className="editorial-card__title">
+            <Link href={`/${post.slug}/`}>{post.title}</Link>
+          </h3>
+          {post.excerpt && (
+            <p className="editorial-card__excerpt">{post.excerpt}</p>
+          )}
+        </div>
+        <div className="editorial-card__meta">
+          <Link href={`/author/${post.author.slug}/`}>{post.author.name}</Link>
+          <span>{post.readingTime} min</span>
+        </div>
+      </article>
+    );
+  }
+
   return (
-    <article className={colClass}>
-      <div className="c-post-card">
-        {hasImage && post.featuredImage && (
-          <Link href={`/${post.slug}/`} className="c-post-card__media">
-            <img
-              src={post.featuredImage.url}
-              alt={post.featuredImage.alt || post.title}
-              className="c-post-card__img"
-              loading={priority ? 'eager' : 'lazy'}
-            />
+    <article className="editorial-card">
+      {post.featuredImage && (
+        <Link href={`/${post.slug}/`} className="editorial-card__media">
+          <img
+            src={post.featuredImage.url}
+            alt={post.featuredImage.alt || post.title}
+            className="editorial-card__img"
+            loading={priority ? 'eager' : 'lazy'}
+          />
+        </Link>
+      )}
+
+      <div className="editorial-card__body">
+        {primaryCategory && (
+          <Link
+            href={`/category/${primaryCategory.slug}/`}
+            className="editorial-card__cat"
+          >
+            {primaryCategory.name}
           </Link>
         )}
 
-        <div
-          className={`c-post-card__content${
-            hasImage ? '' : ' c-post-card__content--raw'
-          }`}
-        >
-          {primaryCategory && (
-            <div className="c-post-card__tags">
-              <Link
-                href={`/category/${primaryCategory.slug}/`}
-                className="c-post-card__tag"
-              >
-                {primaryCategory.name}
-              </Link>
-            </div>
-          )}
+        <h3 className="editorial-card__title">
+          <Link href={`/${post.slug}/`}>{post.title}</Link>
+        </h3>
 
-          <h2 className="c-post-card__title">
-            <Link href={`/${post.slug}/`}>{post.title}</Link>
-          </h2>
+        {post.excerpt && (
+          <p className="editorial-card__excerpt">{post.excerpt}</p>
+        )}
 
-          <div className="c-post-card__meta">
-            <span>/ </span>
-            <Link
-              href={`/author/${post.author.slug}/`}
-              className="c-post-card__author"
-            >
-              {post.author.name}
-            </Link>
-          </div>
+        <div className="editorial-card__meta">
+          <Link href={`/author/${post.author.slug}/`}>{post.author.name}</Link>
+          <span>{post.readingTime} min de leitura</span>
         </div>
       </div>
     </article>

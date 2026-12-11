@@ -2,12 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
+import PostCard from '@/components/PostCard';
 import {
+  estimateReadingTime,
   getAllPages,
   getAllPosts,
   getPageBySlug,
+  getPopularCategories,
   getPostBySlug,
   getRecentPosts,
+  getRelatedPosts,
 } from '@/lib/content';
 
 interface SlugPageProps {
@@ -29,7 +33,7 @@ export async function generateMetadata({
   if (page) {
     return {
       title: page.title,
-      description: page.excerpt || `${page.title} - Defior Decor`,
+      description: page.excerpt || `${page.title} — Defior Decor`,
     };
   }
 
@@ -53,17 +57,22 @@ export async function generateMetadata({
 export default async function SlugPage({ params }: SlugPageProps) {
   const { slug } = await params;
 
-  // Check static pages first (sobre-nos, contato, politica-de-privacidade)
+  // Static pages (sobre-nos, contato, politica-de-privacidade)
   const page = getPageBySlug(slug);
   if (page) {
     return (
-      <div className="o-grid">
-        <article className="c-page-container">
-          <header className="c-page-header">
-            <h1 className="c-page-header__title">{page.title}</h1>
+      <div className="portal-container">
+        <article className="static-page">
+          <header className="static-page__header">
+            <nav className="breadcrumb" aria-label="Navegação estrutural">
+              <Link href="/">Início</Link>
+              <span aria-hidden="true">/</span>
+              <span>Institucional</span>
+            </nav>
+            <h1 className="static-page__title">{page.title}</h1>
           </header>
           <div
-            className="c-content"
+            className="editorial-prose"
             dangerouslySetInnerHTML={{ __html: page.content }}
           />
         </article>
@@ -71,62 +80,100 @@ export default async function SlugPage({ params }: SlugPageProps) {
     );
   }
 
-  // Check blog posts
+  // Blog articles
   const post = getPostBySlug(slug);
   if (!post) {
     notFound();
   }
 
   const recentPosts = getRecentPosts(5);
-  const hasImage = Boolean(post.featuredImage?.url);
+  const popularCategories = getPopularCategories(8);
+  const relatedPosts = getRelatedPosts(post, 3);
+  const readingTime = estimateReadingTime(post.content);
+  const primaryCategory = post.categories[0];
 
   return (
-    <div className="o-grid">
+    <div className="portal-container">
       <article>
-        <header
-          className={`c-post-hero${
-            hasImage ? ' c-post-hero--split' : ' c-post-hero--no-image'
-          }`}
-        >
-          {hasImage && post.featuredImage && (
-            <div className="c-post-hero__media">
-              <img
-                src={post.featuredImage.url}
-                alt={post.featuredImage.alt || post.title}
-                className="c-post-hero__img"
-              />
-            </div>
-          )}
-
-          <div className="c-post-hero__content">
-            <h1 className="c-post-hero__title">{post.title}</h1>
-            {post.categories.length > 0 && (
-              <div className="c-post-hero__tags">
-                {post.categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/category/${cat.slug}/`}
-                    className="c-post-hero__tag"
-                  >
-                    {cat.name}
-                  </Link>
-                ))}
-              </div>
+        <header className="article-header">
+          <nav className="breadcrumb" aria-label="Navegação estrutural">
+            <Link href="/">Início</Link>
+            {primaryCategory && (
+              <>
+                <span aria-hidden="true">/</span>
+                <Link href={`/category/${primaryCategory.slug}/`}>
+                  {primaryCategory.name}
+                </Link>
+              </>
             )}
+          </nav>
+
+          <h1 className="article-header__title">{post.title}</h1>
+
+          <div className="article-header__meta">
+            {post.categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/category/${cat.slug}/`}
+                className="article-header__pill"
+              >
+                {cat.name}
+              </Link>
+            ))}
+            <Link href={`/author/${post.author.slug}/`}>
+              Por {post.author.name}
+            </Link>
+            <span className="meta-dot" aria-hidden="true" />
+            <span>{readingTime} min de leitura</span>
           </div>
         </header>
 
-        <div className="c-single-layout">
-          <div className="c-single-main">
-            <div
-              className="c-content"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+        {post.featuredImage && (
+          <figure className="article-hero-figure">
+            <img
+              src={post.featuredImage.url}
+              alt={post.featuredImage.alt || post.title}
             />
-          </div>
+          </figure>
+        )}
 
-          <Sidebar recentPosts={recentPosts} />
+        <div className="article-grid">
+          <div
+            className="editorial-prose"
+            dangerouslySetInnerHTML={{ __html: post.content }}
+          />
+
+          <Sidebar
+            recentPosts={recentPosts}
+            popularCategories={popularCategories}
+          />
         </div>
       </article>
+
+      {relatedPosts.length > 0 && (
+        <section className="related-section" aria-label="Matérias relacionadas">
+          <div className="section-header">
+            <div>
+              <span className="section-header__eyebrow">Continue Explorando</span>
+              <h2 className="section-header__title">Matérias Relacionadas</h2>
+            </div>
+            {primaryCategory && (
+              <Link
+                href={`/category/${primaryCategory.slug}/`}
+                className="editorial-cta"
+              >
+                Ver tudo em {primaryCategory.name} <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </div>
+
+          <div className="editorial-grid">
+            {relatedPosts.map((rel) => (
+              <PostCard key={rel.id} post={rel} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -35,7 +35,7 @@ export async function generateMetadata({
   return {
     title: name,
     description:
-      category?.description || `Artigos sobre ${name} no blog Defior Decor.`,
+      category?.description || `Matérias e inspirações sobre ${name} no Defior Decor.`,
   };
 }
 
@@ -52,21 +52,26 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const posts = getPostsByCategory(slug);
 
   return (
-    <div className="o-grid">
-      <header className="c-archive">
-        <h1 className="c-archive__title">Categoria: {name}</h1>
-        {posts.length > 0 && (
-          <span className="c-archive__count">
-            {posts.length} {posts.length === 1 ? 'artigo' : 'artigos'}
-          </span>
-        )}
+    <div className="portal-container">
+      <header className="archive-header">
+        <div>
+          <span className="archive-header__eyebrow">Editoria</span>
+          <h1 className="archive-header__title">{name}</h1>
+          {category?.description && (
+            <p className="archive-header__desc">{category.description}</p>
+          )}
+        </div>
+        <span className="archive-header__count">
+          {posts.length} {posts.length === 1 ? 'matéria' : 'matérias'}
+        </span>
       </header>
 
       {posts.length === 0 ? (
-        <div className="c-empty-state">
-          <p>Nenhum artigo publicado nesta categoria ainda.</p>
-          <Link href="/" className="c-btn">
-            Ver todos os artigos
+        <div className="empty-state">
+          <h2>Em breve por aqui</h2>
+          <p>Ainda não publicamos matérias nesta editoria. Explore outras inspirações na capa do portal.</p>
+          <Link href="/" className="portal-btn">
+            Voltar para a capa
           </Link>
         </div>
       ) : (

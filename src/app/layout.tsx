@@ -1,14 +1,22 @@
 import type { Metadata } from 'next';
-import { Roboto } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getSiteConfig } from '@/lib/content';
 import './globals.css';
 
-const roboto = Roboto({
+const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-roboto',
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
@@ -19,8 +27,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || 'https://defioridecor.com.br'
   ),
   title: {
-    default: `${site.name} - ${site.tagline}`,
-    template: `%s - ${site.name}`,
+    default: `${site.name} — Portal de Decoração & Interiores`,
+    template: `%s — ${site.name}`,
   },
   description: site.tagline,
   icons: {
@@ -31,7 +39,7 @@ export const metadata: Metadata = {
     apple: [{ url: site.icon300, sizes: '180x180', type: 'image/jpeg' }],
   },
   openGraph: {
-    title: `${site.name} - ${site.tagline}`,
+    title: `${site.name} — ${site.tagline}`,
     description: site.tagline,
     locale: 'pt_BR',
     type: 'website',
@@ -55,7 +63,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={roboto.variable}>
+    <html lang="pt-BR" className={`${playfair.variable} ${jakarta.variable}`}>
       <head>
         <script
           data-ad-client="ca-pub-6719823110374690"
@@ -79,7 +87,7 @@ export default function RootLayout({
       </head>
       <body>
         <Header site={site} />
-        <main id="content" className="o-wrapper">
+        <main id="content" className="portal-main">
           {children}
         </main>
         <Footer site={site} />

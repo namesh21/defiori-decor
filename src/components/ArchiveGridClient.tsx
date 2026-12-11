@@ -17,21 +17,24 @@ export default function ArchiveGridClient({ posts }: ArchiveGridClientProps) {
 
   return (
     <>
-      <div className="c-post-grid">
+      <div className="editorial-grid">
         {visiblePosts.map((post, index) => (
           <PostCard key={post.id} post={post} priority={index < 3} />
         ))}
       </div>
 
       {hasMore && (
-        <div className="c-pagination-wrap">
+        <div className="load-more-wrap">
           <button
             type="button"
-            className="c-btn c-btn--full"
+            className="portal-btn"
             onClick={() => setVisibleCount((c) => c + ARCHIVE_PAGE_SIZE)}
           >
-            More Posts
+            Carregar mais matérias
           </button>
+          <span className="load-more-meta">
+            Exibindo {visiblePosts.length} de {posts.length} matérias
+          </span>
         </div>
       )}
     </>
