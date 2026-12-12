@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   description: DEFAULT_DESCRIPTION,
   alternates: {
     canonical: '/',
+    types: {
+      'application/rss+xml': `${SITE_URL}/feed/`,
+    },
   },
   robots: {
     index: true,
@@ -83,6 +86,8 @@ export const metadata: Metadata = {
     yandex: 'e42e49f806b19dec',
     other: {
       verification: '6fd01052f503431ee42ee67c89084801',
+      'msvalidate.01': 'CD3A1957B09FD3E7E1C6A7B1EE3495F8',
+      'google-adsense-account': 'ca-pub-6719823110374690',
     },
   },
 };
@@ -130,9 +135,10 @@ export default function RootLayout({
     <html lang="pt-BR" className={`${playfair.variable} ${jakarta.variable}`}>
       <head>
         <script
-          data-ad-client="ca-pub-6719823110374690"
           async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+          data-ad-client="ca-pub-6719823110374690"
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6719823110374690"
+          crossOrigin="anonymous"
         />
         <script
           async
