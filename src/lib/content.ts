@@ -23,6 +23,11 @@ export interface FeaturedImage {
   height: number | null;
 }
 
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface Post {
   id: number;
   slug: string;
@@ -34,6 +39,7 @@ export interface Post {
   categories: PostCategoryRef[];
   author: Author;
   featuredImage: FeaturedImage | null;
+  faq?: FaqItem[];
 }
 
 export interface PostSummary {

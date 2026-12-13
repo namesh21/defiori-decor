@@ -186,7 +186,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
     item: postUrl,
   });
 
-  const articleJsonLd = {
+  const articleJsonLd: { '@context': string; '@graph': Record<string, unknown>[] } = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -214,6 +214,21 @@ export default async function SlugPage({ params }: SlugPageProps) {
       },
     ],
   };
+
+  if (post.faq && post.faq.length > 0) {
+    articleJsonLd['@graph'].push({
+      '@type': 'FAQPage',
+      '@id': `${postUrl}#faq`,
+      mainEntity: post.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    });
+  }
 
   return (
     <div className="portal-container">
