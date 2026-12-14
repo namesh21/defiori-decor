@@ -4,7 +4,7 @@
     "name": "Apartamento",
     "slug": "apartamento",
     "description": "",
-    "count": 9
+    "count": 10
   },
   {
     "id": 2,
@@ -53,7 +53,7 @@
     "name": "Decoração",
     "slug": "decoracao",
     "description": "",
-    "count": 11
+    "count": 12
   },
   {
     "id": 8,
@@ -172,7 +172,7 @@
     "name": "Reformas",
     "slug": "reformas",
     "description": "",
-    "count": 6
+    "count": 7
   },
   {
     "id": 20,
