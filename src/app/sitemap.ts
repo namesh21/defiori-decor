@@ -4,10 +4,10 @@ import {
   getAllAuthors,
   getAllCategories,
   getAllPages,
-  getAllPosts,
   getCategoryLastModified,
   getLatestPostDate,
   getPostsByCategory,
+  getPublicPosts,
 } from '@/lib/content';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  const postEntries: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
+  const postEntries: MetadataRoute.Sitemap = getPublicPosts().map((post) => ({
     url: `${SITE_URL}/${post.slug}/`,
     lastModified: post.modified ? new Date(post.modified) : new Date(post.date),
     changeFrequency: 'weekly',

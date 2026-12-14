@@ -71,6 +71,13 @@ export async function generateMetadata({
       title: post.title,
       description,
       alternates: { canonical },
+      robots: post.noindex
+        ? {
+            index: false,
+            follow: false,
+            googleBot: { index: false, follow: false },
+          }
+        : undefined,
       authors: [{ name: post.author.name, url: `${SITE_URL}/author/${post.author.slug}/` }],
       openGraph: {
         title: post.title,

@@ -455,7 +455,8 @@
       "alt": "locação de equipamento para içamento de carga",
       "width": 1200,
       "height": 800
-    }
+    },
+    "noindex": true
   },
   {
     "id": 936,
@@ -941,7 +942,8 @@
       "alt": "Quando buscar uma assessoria contábil",
       "width": 1280,
       "height": 754
-    }
+    },
+    "noindex": true
   },
   {
     "id": 675,
@@ -968,7 +970,8 @@
       "alt": "O Que é Fundição",
       "width": 1200,
       "height": 800
-    }
+    },
+    "noindex": true
   },
   {
     "id": 666,
@@ -1022,7 +1025,8 @@
       "alt": "Como Ativar O Windows 10 Pelo CMD",
       "width": 2560,
       "height": 1600
-    }
+    },
+    "noindex": true
   },
   {
     "id": 655,
@@ -1049,7 +1053,8 @@
       "alt": "Como Limpar Nome Sujo E Voltar A Ter Crédito",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 651,
@@ -1103,7 +1108,8 @@
       "alt": "Pexels Thorl5 2154653228 33560397",
       "width": 1280,
       "height": 720
-    }
+    },
+    "noindex": true
   },
   {
     "id": 634,
@@ -1130,7 +1136,8 @@
       "alt": "Site De Notícias De Games",
       "width": 1280,
       "height": 779
-    }
+    },
+    "noindex": true
   },
   {
     "id": 617,
@@ -1665,7 +1672,8 @@
       "alt": "Divisão de apartamento em divórcio saiba como acontece!",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 281,
@@ -1854,7 +1862,8 @@
       "alt": "Decoração de festa tema bingo",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 219,
@@ -2421,7 +2430,8 @@
       "alt": "Como Ganhar Dinheiro De Verdade Na Roleta",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 588,
@@ -2641,7 +2651,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 746,
@@ -2695,7 +2706,8 @@
       "alt": "Blood Pressure Monitor 1749577_1280",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 739,
@@ -2717,7 +2729,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 768,
@@ -2744,7 +2757,8 @@
       "alt": "Laptop 5673901_1280",
       "width": 1280,
       "height": 856
-    }
+    },
+    "noindex": true
   },
   {
     "id": 709,
@@ -2820,7 +2834,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 684,
@@ -2842,7 +2857,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 682,
@@ -2891,7 +2907,8 @@
       "alt": "Dicas Para Organizar Seus Documentos Médicos",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 670,
@@ -3072,7 +3089,8 @@
       "alt": "Como Proteger O Instagram De Invasores",
       "width": 1279,
       "height": 859
-    }
+    },
+    "noindex": true
   },
   {
     "id": 607,
@@ -3094,7 +3112,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 604,
@@ -3148,7 +3167,8 @@
       "alt": "Como Usar Sílica Gel Na Indústria Farmacêutica",
       "width": 1080,
       "height": 1080
-    }
+    },
+    "noindex": true
   },
   {
     "id": 591,
@@ -3224,7 +3244,8 @@
       "alt": "Como A Simple Credit Estrutura Cobranças Por Boleto, TED, PIX E Liquidação Financeira",
       "width": 1024,
       "height": 565
-    }
+    },
+    "noindex": true
   },
   {
     "id": 540,
@@ -3251,7 +3272,8 @@
       "alt": "Harmonização Labial  ",
       "width": 1280,
       "height": 769
-    }
+    },
+    "noindex": true
   },
   {
     "id": 535,
@@ -3322,7 +3344,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 969,
@@ -3393,7 +3416,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 516,
@@ -3530,7 +3554,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 943,
@@ -3821,7 +3846,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 893,
@@ -3887,7 +3913,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 883,
@@ -4044,7 +4071,8 @@
       "alt": "Gestão de redes sociais",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 275,
@@ -4071,7 +4099,8 @@
       "alt": "Coberturas do plano de saúde familiar",
       "width": 1280,
       "height": 960
-    }
+    },
+    "noindex": true
   },
   {
     "id": 368,
@@ -4098,7 +4127,8 @@
       "alt": "Como Emitir Nota Fiscal MEI",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 357,
@@ -4125,7 +4155,8 @@
       "alt": "Toner De Impressora",
       "width": 1280,
       "height": 854
-    }
+    },
+    "noindex": true
   },
   {
     "id": 354,
@@ -4206,7 +4237,8 @@
       "alt": "Como Obter Reembolso Por Cancelamento De Voo",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 376,
@@ -4287,7 +4319,8 @@
       "alt": "Como Otimizar O Uso Das Gondolas Para Armazenamento",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 263,
@@ -4368,7 +4401,8 @@
       "alt": "Como Escolher Churrascaria Perto Da Disney",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 254,
@@ -4422,7 +4456,8 @@
       "alt": "Equipamentos para ciclismo",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 350,
@@ -4449,7 +4484,8 @@
       "alt": "Tratando Inflamações Com Pomada",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 826,
@@ -4498,7 +4534,8 @@
       "alt": "Corte a laser metal",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 322,
@@ -4525,7 +4562,8 @@
       "alt": "Onde passa o BBB?",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 337,
@@ -4552,7 +4590,8 @@
       "alt": "Equipamentos Logísticos",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 379,
@@ -4829,7 +4868,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1073,
@@ -4873,7 +4913,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1069,
@@ -4917,7 +4958,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1065,
@@ -5049,7 +5091,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1044,
@@ -5071,7 +5114,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1043,
@@ -5093,7 +5137,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1042,
@@ -5115,7 +5160,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1040,
@@ -5137,7 +5183,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 1031,
@@ -5296,7 +5343,8 @@
       "alt": "Como obter recomendação jurídica correta?",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 858,
@@ -5367,7 +5415,8 @@
       "alt": "Como escolher acompanhantes sem riscos?",
       "width": 1280,
       "height": 960
-    }
+    },
+    "noindex": true
   },
   {
     "id": 848,
@@ -5394,7 +5443,8 @@
       "alt": "Como usar sites de acompanhantes com cuidado?",
       "width": 1280,
       "height": 853
-    }
+    },
+    "noindex": true
   },
   {
     "id": 845,
@@ -5416,7 +5466,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 833,
@@ -5509,7 +5560,8 @@
       "alt": "assistir TV via app grátis",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 735,
@@ -5531,7 +5583,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 733,
@@ -5553,7 +5606,8 @@
       "name": "Editorial",
       "slug": "defioridecor"
     },
-    "featuredImage": null
+    "featuredImage": null,
+    "noindex": true
   },
   {
     "id": 695,
@@ -5580,7 +5634,8 @@
       "alt": "Agência De Tráfego Pago",
       "width": 1280,
       "height": 929
-    }
+    },
+    "noindex": true
   },
   {
     "id": 499,
@@ -5607,7 +5662,8 @@
       "alt": "Diferenças do poker online e presencial",
       "width": 800,
       "height": 533
-    }
+    },
+    "noindex": true
   },
   {
     "id": 292,

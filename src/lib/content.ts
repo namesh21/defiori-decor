@@ -40,6 +40,7 @@ export interface Post {
   author: Author;
   featuredImage: FeaturedImage | null;
   faq?: FaqItem[];
+  noindex?: boolean;
 }
 
 export interface PostSummary {
@@ -125,8 +126,16 @@ export function buildMetaDescription(
   return `${trimmed}…`;
 }
 
+export function getAllPosts(): Post[] {
+  return posts;
+}
+
+export function getPublicPosts(): Post[] {
+  return posts.filter((p) => !p.noindex);
+}
+
 export function getLatestPostDate(): Date {
-  const latest = posts[0];
+  const latest = getPublicPosts()[0];
   return latest?.modified
     ? new Date(latest.modified)
     : latest?.date
@@ -135,7 +144,7 @@ export function getLatestPostDate(): Date {
 }
 
 export function getCategoryLastModified(slug: string): Date {
-  const match = posts.find((p) => p.categories.some((c) => c.slug === slug));
+  const match = getPublicPosts().find((p) => p.categories.some((c) => c.slug === slug));
   return match?.modified
     ? new Date(match.modified)
     : match?.date
@@ -145,10 +154,6 @@ export function getCategoryLastModified(slug: string): Date {
 
 export function getSiteConfig(): SiteConfig {
   return siteConfig;
-}
-
-export function getAllPosts(): Post[] {
-  return posts;
 }
 
 export function toPostSummary(post: Post): PostSummary {
@@ -165,11 +170,11 @@ export function toPostSummary(post: Post): PostSummary {
 }
 
 export function getAllPostSummaries(): PostSummary[] {
-  return posts.map(toPostSummary);
+  return getPublicPosts().map(toPostSummary);
 }
 
 export function getRecentPosts(limit = 5): PostSummary[] {
-  return posts.slice(0, limit).map(toPostSummary);
+  return getPublicPosts().slice(0, limit).map(toPostSummary);
 }
 
 const DECOR_FEATURE_SLUGS = new Set([
@@ -185,7 +190,8 @@ const DECOR_FEATURE_SLUGS = new Set([
 ]);
 
 export function getFeaturedDecorPosts(limit = 3): PostSummary[] {
-  const curated = posts.filter(
+  const publicPosts = getPublicPosts();
+  const curated = publicPosts.filter(
     (p) =>
       Boolean(p.featuredImage?.url) &&
       p.categories.some((c) => DECOR_FEATURE_SLUGS.has(c.slug))
@@ -194,21 +200,22 @@ export function getFeaturedDecorPosts(limit = 3): PostSummary[] {
     return curated.slice(0, limit).map(toPostSummary);
   }
   const ids = new Set(curated.map((p) => p.id));
-  const fallback = posts.filter(
+  const fallback = publicPosts.filter(
     (p) => !ids.has(p.id) && Boolean(p.featuredImage?.url)
   );
   return [...curated, ...fallback].slice(0, limit).map(toPostSummary);
 }
 
 export function getRelatedPosts(post: Post, limit = 3): PostSummary[] {
+  const publicPosts = getPublicPosts();
   const catSlugs = new Set(post.categories.map((c) => c.slug));
-  const sameCat = posts.filter(
+  const sameCat = publicPosts.filter(
     (p) => p.id !== post.id && p.categories.some((c) => catSlugs.has(c.slug))
   );
   const picked: Post[] = [...sameCat.slice(0, limit)];
   if (picked.length < limit) {
     const pickedIds = new Set([post.id, ...picked.map((p) => p.id)]);
-    for (const candidate of posts) {
+    for (const candidate of publicPosts) {
       if (!pickedIds.has(candidate.id)) {
         picked.push(candidate);
         pickedIds.add(candidate.id);
@@ -240,7 +247,7 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 }
 
 export function getPostsByCategory(slug: string): PostSummary[] {
-  return posts
+  return getPublicPosts()
     .filter((p) => p.categories.some((c) => c.slug === slug))
     .map(toPostSummary);
 }
@@ -261,5 +268,7 @@ export function getAuthorBySlug(slug: string): Author | undefined {
 }
 
 export function getPostsByAuthor(slug: string): PostSummary[] {
-  return posts.filter((p) => p.author.slug === slug).map(toPostSummary);
+  return getPublicPosts()
+    .filter((p) => p.author.slug === slug)
+    .map(toPostSummary);
 }

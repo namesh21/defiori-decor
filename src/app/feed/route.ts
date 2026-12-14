@@ -1,4 +1,4 @@
-import { SITE_URL, buildMetaDescription, getAllPosts, getSiteConfig } from '@/lib/content';
+import { SITE_URL, buildMetaDescription, getPublicPosts, getSiteConfig } from '@/lib/content';
 
 export const dynamic = 'force-static';
 
@@ -13,7 +13,7 @@ function escapeXml(str = ''): string {
 
 export async function GET() {
   const site = getSiteConfig();
-  const posts = getAllPosts().slice(0, 30);
+  const posts = getPublicPosts().slice(0, 30);
 
   const itemsXml = posts
     .map((post) => {

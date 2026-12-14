@@ -4,7 +4,7 @@
     "name": "Apartamento",
     "slug": "apartamento",
     "description": "",
-    "count": 10
+    "count": 9
   },
   {
     "id": 2,
@@ -53,14 +53,14 @@
     "name": "Decoração",
     "slug": "decoracao",
     "description": "",
-    "count": 12
+    "count": 11
   },
   {
     "id": 8,
     "name": "Dicas",
     "slug": "dicas",
     "description": "",
-    "count": 134
+    "count": 96
   },
   {
     "id": 9,
@@ -81,7 +81,7 @@
     "name": "Geral",
     "slug": "geral",
     "description": "",
-    "count": 11
+    "count": 8
   },
   {
     "id": 10,
@@ -130,7 +130,7 @@
     "name": "Notícias",
     "slug": "noticias",
     "description": "",
-    "count": 26
+    "count": 13
   },
   {
     "id": 14,
