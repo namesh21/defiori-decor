@@ -41,6 +41,7 @@ export interface Post {
   featuredImage: FeaturedImage | null;
   faq?: FaqItem[];
   noindex?: boolean;
+  localLeadCta?: boolean;
 }
 
 export interface PostSummary {

@@ -1605,6 +1605,153 @@ button {
   border-top: 1px solid var(--border-hairline);
 }
 
+/* Discreet Local Quote Lead Banner (João Pessoa Cluster) */
+.local-quote-card {
+  margin-top: 56px;
+  padding: 36px 28px;
+  background-color: var(--bg-stone);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 64em) {
+  .local-quote-card {
+    padding: 40px 44px;
+  }
+}
+
+.local-quote-card__header {
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.local-quote-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.local-quote-card__eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+.local-quote-card__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.22;
+  color: var(--ink-primary);
+}
+
+@media (min-width: 64em) {
+  .local-quote-card__title {
+    font-size: 30px;
+  }
+}
+
+.local-quote-card__desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.local-quote-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.local-quote-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 48em) {
+  .local-quote-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.local-quote-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.local-quote-form__field > span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.local-quote-form__control {
+  height: 44px;
+  padding: 0 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.local-quote-form__control:focus {
+  border-color: var(--ink-primary);
+}
+
+.local-quote-form__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 6px;
+}
+
+.local-quote-form__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 28px;
+  background-color: var(--ink-primary);
+  color: var(--bg-canvas);
+  border: 1px solid var(--ink-primary);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.local-quote-form__btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.local-quote-form__hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
 /* Static Page Layout */
 .static-page {
   max-width: 740px;

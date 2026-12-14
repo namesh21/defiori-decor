@@ -4,7 +4,7 @@
     "name": "Apartamento",
     "slug": "apartamento",
     "description": "",
-    "count": 9
+    "count": 11
   },
   {
     "id": 2,
@@ -32,7 +32,7 @@
     "name": "Cortinas",
     "slug": "cortinas",
     "description": "",
-    "count": 3
+    "count": 6
   },
   {
     "id": 7,
@@ -53,14 +53,14 @@
     "name": "Decoração",
     "slug": "decoracao",
     "description": "",
-    "count": 11
+    "count": 14
   },
   {
     "id": 8,
     "name": "Dicas",
     "slug": "dicas",
     "description": "",
-    "count": 96
+    "count": 98
   },
   {
     "id": 9,
@@ -88,7 +88,7 @@
     "name": "Iluminação",
     "slug": "iluminacao",
     "description": "",
-    "count": 4
+    "count": 5
   },
   {
     "id": 11,
@@ -172,7 +172,7 @@
     "name": "Reformas",
     "slug": "reformas",
     "description": "",
-    "count": 7
+    "count": 8
   },
   {
     "id": 20,

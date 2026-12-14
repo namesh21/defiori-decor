@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Sidebar from '@/components/Sidebar';
 import PostCard from '@/components/PostCard';
 import ReadingProgress from '@/components/ReadingProgress';
+import LocalQuoteBanner from '@/components/LocalQuoteBanner';
 import {
   DEFAULT_OG_IMAGE,
   SITE_URL,
@@ -288,10 +289,16 @@ export default async function SlugPage({ params }: SlugPageProps) {
         )}
 
         <div className="article-grid">
-          <div
-            className="editorial-prose"
-            dangerouslySetInnerHTML={{ __html: post.content }}
-          />
+          <div>
+            <div
+              className="editorial-prose"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+            {(post.localLeadCta ||
+              post.categories.some((c) => c.slug === 'cortinas')) && (
+              <LocalQuoteBanner articleTitle={post.title} />
+            )}
+          </div>
 
           <Sidebar
             recentPosts={recentPosts}
