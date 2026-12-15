@@ -29,6 +29,7 @@ const DEDICATED_PROTECTED_SLUGS = new Set([
   'como-evitar-invasoes-em-sua-residencia',
   'como-proteger-sua-casa-com-sistemas-de-seguranca',
   'como-prevenir-assaltos-no-seu-condominio',
+  'como-manter-sua-casa-segura-com-cameras',
 ]);
 
 export async function generateStaticParams() {
