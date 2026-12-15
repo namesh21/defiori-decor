@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Infográfico de montagem em 4 etapas da decoração pegue e monte para festa">
+  <rect width="1200" height="620" fill="#F8F6F2"/>
+  <rect x="24" y="24" width="1152" height="572" rx="4" fill="#FFFFFF" stroke="#E4DED3" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="600" y="82" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="600" letter-spacing="3.5" fill="#A64438">GUIA VISUAL DE MONTAGEM</text>
+  <text x="600" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="32" fill="#171614">Do Kit Desmontado à Festa Pronta em 4 Etapas</text>
+  <line x1="520" y1="146" x2="680" y2="146" stroke="#CFC7BA" stroke-width="1"/>
+
+  <!-- Connecting line -->
+  <line x1="175" y1="278" x2="1025" y2="278" stroke="#E4DED3" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(76, 190)">
+    <rect width="242" height="350" rx="4" fill="#FAF8F4" stroke="#E4DED3" stroke-width="1.2"/>
+    <circle cx="121" cy="88" r="44" fill="#EFEAE2" stroke="#D5CBBF" stroke-width="1.2"/>
+    <!-- Icon: Checklist box -->
+    <rect x="103" y="68" width="36" height="42" rx="3" fill="#FFFFFF" stroke="#171614" stroke-width="1.8"/>
+    <line x1="112" y1="81" x2="130" y2="81" stroke="#A64438" stroke-width="2"/>
+    <line x1="112" y1="91" x2="130" y2="91" stroke="#171614" stroke-width="1.6"/>
+    <line x1="112" y1="101" x2="125" y2="101" stroke="#171614" stroke-width="1.6"/>
+    <text x="121" y="164" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#A64438">Etapa 01</text>
+    <text x="121" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#171614">Conferir &amp; Separar</text>
+    <text x="121" y="232" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">Abra o kit 24h antes,</text>
+    <text x="121" y="253" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">confira painel, cilindros,</text>
+    <text x="121" y="274" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">bandejas e separe tudo</text>
+    <text x="121" y="295" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">por categoria no ambiente.</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(345, 190)">
+    <rect width="242" height="350" rx="4" fill="#FAF8F4" stroke="#E4DED3" stroke-width="1.2"/>
+    <circle cx="121" cy="88" r="44" fill="#EFEAE2" stroke="#D5CBBF" stroke-width="1.2"/>
+    <!-- Icon: Balloons -->
+    <circle cx="110" cy="84" r="14" fill="#A64438"/>
+    <circle cx="131" cy="80" r="13" fill="#D7C3A8"/>
+    <circle cx="122" cy="96" r="11" fill="#879880"/>
+    <path d="M110,98 Q112,110 118,116" stroke="#171614" stroke-width="1.3" fill="none"/>
+    <text x="121" y="164" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#A64438">Etapa 02</text>
+    <text x="121" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#171614">Painel &amp; Balões</text>
+    <text x="121" y="232" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">Posicione o painel central</text>
+    <text x="121" y="253" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">e infle o arco orgânico</text>
+    <text x="121" y="274" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">com bomba elétrica em</text>
+    <text x="121" y="295" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">tamanhos variados (5"–9").</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(614, 190)">
+    <rect width="242" height="350" rx="4" fill="#FAF8F4" stroke="#E4DED3" stroke-width="1.2"/>
+    <circle cx="121" cy="88" r="44" fill="#EFEAE2" stroke="#D5CBBF" stroke-width="1.2"/>
+    <!-- Icon: Cylinders & cake -->
+    <rect x="96" y="88" width="18" height="24" rx="2" fill="#D7C3A8" stroke="#171614" stroke-width="1.4"/>
+    <rect x="112" y="76" width="22" height="36" rx="2" fill="#C3AB8C" stroke="#171614" stroke-width="1.4"/>
+    <rect x="132" y="94" width="16" height="18" rx="2" fill="#D7C3A8" stroke="#171614" stroke-width="1.4"/>
+    <rect x="116" y="65" width="14" height="10" rx="1.5" fill="#FFFFFF" stroke="#A64438" stroke-width="1.4"/>
+    <text x="121" y="164" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#A64438">Etapa 03</text>
+    <text x="121" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#171614">Mesa do Bolo</text>
+    <text x="121" y="232" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">Crie níveis de altura com</text>
+    <text x="121" y="253" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">os cilindros e boleiras:</text>
+    <text x="121" y="274" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">bolo no ponto focal central</text>
+    <text x="121" y="295" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">e doces em camadas.</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(883, 190)">
+    <rect width="242" height="350" rx="4" fill="#FAF8F4" stroke="#E4DED3" stroke-width="1.2"/>
+    <circle cx="121" cy="88" r="44" fill="#EFEAE2" stroke="#D5CBBF" stroke-width="1.2"/>
+    <!-- Icon: Frame + sparkle -->
+    <rect x="104" y="70" width="34" height="38" rx="2" fill="#FFFFFF" stroke="#171614" stroke-width="1.8"/>
+    <circle cx="121" cy="86" r="7" fill="#A64438" opacity="0.85"/>
+    <path d="M111,102 Q121,94 131,102" stroke="#879880" stroke-width="2" fill="none"/>
+    <text x="121" y="164" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="16" fill="#A64438">Etapa 04</text>
+    <text x="121" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#171614">Toque Pessoal</text>
+    <text x="121" y="232" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">Finalize com porta-retratos,</text>
+    <text x="121" y="253" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">folhagens naturais, teste</text>
+    <text x="121" y="274" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">uma foto frontal no celular</text>
+    <text x="121" y="295" text-anchor="middle" font-family="sans-serif" font-size="13.5" fill="#5A554E">e ajuste a iluminação.</text>
+  </g>
+</svg>
