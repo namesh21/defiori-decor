@@ -26,6 +26,9 @@ interface SlugPageProps {
 
 const DEDICATED_PROTECTED_SLUGS = new Set([
   'como-garantir-a-seguranca-de-sua-familia',
+  'como-evitar-invasoes-em-sua-residencia',
+  'como-proteger-sua-casa-com-sistemas-de-seguranca',
+  'como-prevenir-assaltos-no-seu-condominio',
 ]);
 
 export async function generateStaticParams() {
