@@ -24,17 +24,8 @@ interface SlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
-const DEDICATED_PROTECTED_SLUGS = new Set([
-  'como-garantir-a-seguranca-de-sua-familia',
-  'como-evitar-invasoes-em-sua-residencia',
-  'como-proteger-sua-casa-com-sistemas-de-seguranca',
-  'como-prevenir-assaltos-no-seu-condominio',
-]);
-
 export async function generateStaticParams() {
-  const posts = getAllPosts()
-    .filter((p) => !DEDICATED_PROTECTED_SLUGS.has(p.slug))
-    .map((p) => ({ slug: p.slug }));
+  const posts = getAllPosts().map((p) => ({ slug: p.slug }));
   const pages = getAllPages().map((pg) => ({ slug: pg.slug }));
   return [...posts, ...pages];
 }
