@@ -7,6 +7,7 @@ const PROTECTED_SLUGS = [
   'como-prevenir-assaltos-no-seu-condominio',
   'como-manter-sua-casa-segura-com-cameras',
   'como-aprender-a-dirigir-rapidamente',
+  'itens-da-mala-de-viagem',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
