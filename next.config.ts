@@ -6,6 +6,7 @@ const PROTECTED_SLUGS = [
   'como-proteger-sua-casa-com-sistemas-de-seguranca',
   'como-prevenir-assaltos-no-seu-condominio',
   'como-manter-sua-casa-segura-com-cameras',
+  'como-aprender-a-dirigir-rapidamente',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
