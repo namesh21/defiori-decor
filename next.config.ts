@@ -10,6 +10,7 @@ const PROTECTED_SLUGS = [
   'itens-da-mala-de-viagem',
   'cores-neutras-para-quarto-de-bebe',
   'decoracao-de-anime',
+  'como-conquistar-mais-seguidores-reais',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
