@@ -11,6 +11,7 @@ const PROTECTED_SLUGS = [
   'cores-neutras-para-quarto-de-bebe',
   'decoracao-de-anime',
   'como-conquistar-mais-seguidores-reais',
+  'como-jogar-truco-online-no-celular',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
