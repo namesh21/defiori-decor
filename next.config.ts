@@ -8,6 +8,7 @@ const PROTECTED_SLUGS = [
   'como-manter-sua-casa-segura-com-cameras',
   'como-aprender-a-dirigir-rapidamente',
   'itens-da-mala-de-viagem',
+  'cores-neutras-para-quarto-de-bebe',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
