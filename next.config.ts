@@ -9,6 +9,7 @@ const PROTECTED_SLUGS = [
   'como-aprender-a-dirigir-rapidamente',
   'itens-da-mala-de-viagem',
   'cores-neutras-para-quarto-de-bebe',
+  'decoracao-de-anime',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
