@@ -12,6 +12,20 @@ const PROTECTED_SLUGS = [
   'decoracao-de-anime',
   'como-conquistar-mais-seguidores-reais',
   'como-jogar-truco-online-no-celular',
+  '9-momentos-na-vida-que-podem-levar-a-contratar-uma-dominatrix-e-explorar-o-corno-sissy',
+  'como-escolher-acompanhantes-sem-riscos',
+  'como-usar-sites-de-acompanhantes-com-cuidado',
+  'como-evitar-golpes-em-grupos-adultos',
+  'como-ganhar-dinheiro-de-verdade-na-roleta',
+  'diferencas-do-poker-online-e-presencial',
+  'decoracao-de-festa-tema-bingo',
+  'cultura-entretenimento-e-novas-experiencias-urbanas',
+  'o-impacto-da-privacidade-digital-em-comunidades-fechadas',
+  'como-aumentar-o-engajamento-nos-seus-grupos',
+  'como-assistir-tv-via-app-gratis',
+  'como-baixar-videos-na-internet',
+  'como-ativar-o-windows-10-pelo-cmd',
+  'tratando-inflamacoes-com-pomada',
 ];
 
 const PRIVATE_NOINDEX_HEADERS = [
